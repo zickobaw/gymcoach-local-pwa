@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101510" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="GymCoach Local" />
+    <meta
+      name="description"
+      content="Private, offline-first workout logging stored on this device."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/app-icon-180.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>GymCoach Local</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="GymCoach Local home">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>GymCoach <span class="brand-light">Local</span></span>
+        </a>
+        <span id="privacy-status" class="privacy-pill"
+          ><span class="privacy-dot"></span>On this device</span
+        >
+      </header>
+      <main id="app" class="main-content" tabindex="-1" aria-live="polite"></main>
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="today" aria-label="Today">
+          <span aria-hidden="true">◷</span><small>Today</small>
+        </button>
+        <button class="nav-item" data-view="exercises" aria-label="Exercises">
+          <span aria-hidden="true">◈</span><small>Exercises</small>
+        </button>
+        <button class="nav-item" data-view="progress" aria-label="Progress">
+          <span aria-hidden="true">↗</span><small>Progress</small>
+        </button>
+        <button class="nav-item" data-view="data" aria-label="Data and settings">
+          <span aria-hidden="true">⚙</span><small>Data</small>
+        </button>
+      </nav>
+    </div>
+
+    <dialog id="move-dialog" class="sheet-dialog">
+      <form method="dialog" id="move-form" class="dialog-card">
+        <div class="dialog-grabber"></div>
+        <h2>Move this workout</h2>
+        <p id="move-description" class="muted"></p>
+        <label for="move-target">Move to a weekday this week</label>
+        <select id="move-target" required></select>
+        <div class="dialog-actions">
+          <button type="button" class="button secondary" data-close-dialog>Cancel</button>
+          <button type="submit" class="button primary">Move workout</button>
+        </div>
+      </form>
+    </dialog>
+
+    <input id="restore-file" class="visually-hidden" type="file" accept="application/json,.json" />
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
