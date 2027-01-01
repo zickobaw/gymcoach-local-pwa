@@ -126,6 +126,7 @@ let db;
 let state;
 let exercises = [];
 let exerciseByName = new Map();
+let exerciseMedia = {};
 let currentView = 'today';
 let selectedExerciseName = null;
 let libraryQuery = '';
@@ -470,6 +471,10 @@ function renderExerciseDetail() {
     : 'Not specified by this catalog';
   const instructions = Array.isArray(exercise.instructions) ? exercise.instructions : [];
   const source = exercise.source;
+  const visual = exerciseMedia[exercise.name];
+  const visualBlock = visual
+    ? `<div class="section-heading"><h2>Movement visual</h2></div><figure class="card exercise-media-card"><img class="exercise-hero-image" src="${escapeHtml(visual.asset)}" alt="${escapeHtml(visual.alt)}" decoding="async" fetchpriority="high"><figcaption>${visual.kind === 'animation' ? `3D movement example: <a href="${escapeHtml(visual.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(visual.sourceName)}</a>. This may be a related variation; compare its equipment, grip, and position with the written steps. Credits: ${escapeHtml(visual.attribution)}` : 'Original shaded 3D-style still illustration: START → MOVE. It shows the general movement pattern, not every machine/setup detail; use the written steps and ask gym staff if unsure.'}${visual.licenseUrl ? ` <a href="${escapeHtml(visual.licenseUrl)}" target="_blank" rel="noopener">${escapeHtml(visual.license)}</a>.` : ''}</figcaption></figure>`
+    : '<div class="empty-state">No movement visual is available for this exercise yet.</div>';
   const planTargets = Object.values(PLAN).flatMap((workout) =>
     workout.exercises
       .filter((entry) => entry.name === exercise.name)
@@ -495,6 +500,7 @@ function renderExerciseDetail() {
     : 'This source does not provide a separate breathing cue; keep breathing comfortable and do not force a pattern.';
   return `<button class="button ghost small-button back-button" data-action="back-exercises">‹ Back to exercises</button>
     <div class="page-heading"><div><p class="eyebrow">${escapeHtml(categoryLabel(exercise.category))} · ${escapeHtml(equipmentLabel(exercise.equipmentType))}</p><h1>${escapeHtml(exercise.name)}</h1></div></div>
+    ${visualBlock}
     ${source ? `<p class="muted small">Instructions from ${escapeHtml(source.name)} · ${escapeHtml(source.license)}. Original exercise text is shown without adding undocumented technique claims.</p>` : ''}
     <div class="section-heading"><h2>Exercise details</h2></div>
     <div class="detail-grid"><div class="detail-item"><span>Equipment required</span><strong>${escapeHtml(equipmentLabel(exercise.equipmentType))}</strong></div><div class="detail-item"><span>Main muscle group</span><strong>${escapeHtml(primary)}</strong></div><div class="detail-item"><span>Assisting muscles</span><strong>${escapeHtml(assisting)}</strong></div><div class="detail-item"><span>Difficulty in source</span><strong>${escapeHtml(difficulty)}</strong></div><div class="detail-item"><span>Movement category</span><strong>${escapeHtml(categoryLabel(exercise.category))}</strong></div><div class="detail-item"><span>Rest in catalog</span><strong>${exercise.defaultRestSec ? `${Math.floor(exercise.defaultRestSec / 60)}:${String(exercise.defaultRestSec % 60).padStart(2, '0')} min` : 'Not specified'}</strong></div></div>
@@ -1237,14 +1243,16 @@ async function requestPersistenceAgain() {
 
 async function init() {
   try {
-    const [exerciseResponse, bandResponse] = await Promise.all([
+    const [exerciseResponse, bandResponse, mediaResponse] = await Promise.all([
       fetch('./data/exercises.json'),
       fetch('./data/band-exercises.json'),
+      fetch('./data/exercise-media.json'),
     ]);
-    if (!exerciseResponse.ok || !bandResponse.ok)
+    if (!exerciseResponse.ok || !bandResponse.ok || !mediaResponse.ok)
       throw new Error('Offline exercise data could not be loaded.');
     const gymcoachCatalog = await exerciseResponse.json();
     const licensedBandCatalog = await bandResponse.json();
+    exerciseMedia = await mediaResponse.json();
     exercises = [...gymcoachCatalog, ...licensedBandCatalog];
     exerciseByName = new Map(exercises.map((exercise) => [exercise.name, exercise]));
     db = await openDatabase();

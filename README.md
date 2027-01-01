@@ -16,10 +16,11 @@ This standalone PWA is the local-only direction selected for personal iPhone use
 - Set logging in kg/reps/RIR, effort notes, previous performance, and a rest timer.
 - Cardio duration/distance in minutes and km, with walking as the default easy option and skipping rope as an optional replacement.
 - Exercise search/filter and details from the checked GymCoach catalog; six additional band movements carry their source and Unlicense attribution.
+- A movement visual on every exercise detail page: 59 locally bundled, looping CC BY-SA 4.0 3D animations for matched exercises and 3 original shaded 3D-style stills for exercises without a suitable animation. Some animations show a clearly identified related variation; the written steps remain specific to the selected exercise. All visuals are pre-cached for offline use.
 - Weekly schedule exceptions to skip or move a workout without changing the repeating plan; replacing an exercise only affects the current session.
 - Local progress history, best logged loads, bodyweight entries, JSON restore/export, and CSV export.
 
-Technique coverage is explicitly incomplete: GymCoach catalog notes and the licensed band-data instructions are shown as source material, but not every exercise has verified common mistakes, breathing guidance, or one-to-one alternatives. No exercise media images are bundled here because the upstream dataset cautions that image rights should not be assumed from its data license.
+Technique coverage is explicitly incomplete: GymCoach catalog notes and licensed band-data instructions are shown as source material, but not every exercise has verified common mistakes, breathing guidance, or one-to-one alternatives. Movement pictures are visual aids, not medical advice; a related animation can differ in grip, posture, or equipment, and is labeled as an example variation. The original source attribution and full media license are in `THIRD_PARTY_NOTICES.md` and `EXERCISE_MEDIA_LICENSE_CC-BY-SA-4.0.txt`.
 
 Nutrition and grocery tracking are not implemented yet. No calorie/protein target or Tunisia price estimate is included.
 
@@ -35,12 +36,8 @@ Open <http://127.0.0.1:4180>. Press Ctrl+C to stop the preview. The preview serv
 
 ## Install on iPhone
 
-The PWA needs an HTTPS static website for its first install and updates. One free option is GitHub Pages:
+The PWA is published as a free static site at <https://zickobaw.github.io/gymcoach-local-pwa/>. It needs HTTPS for first install and updates. Open the address in Safari on your iPhone, choose **Share → Add to Home Screen**, then open the installed app once online so its service worker caches the app, catalogs, and movement visuals.
 
-1. Create a **new public repository containing only the contents of this folder** (not the whole GymCoach project or backup workspace).
-2. In that repository, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-3. When GitHub Pages shows the HTTPS address, open it in Safari on your iPhone and choose **Share → Add to Home Screen**. Open the installed app once online so the service worker caches the shell and exercise catalog.
+The public repository exposes app code, exercise text, licensed movement visuals, and attribution notices—not workout records. GitHub can observe ordinary connection metadata such as IP and request time. Do not upload `.env`, PostgreSQL files, backups, or personal data. Before changing the app's origin later, export JSON; browser storage is origin-bound and will not automatically follow.
 
-The repository would expose only the app code, catalog text, and license notices—not your workouts. GitHub can still observe normal connection metadata such as IP and request time. I have not published or uploaded anything. Do not upload `.env`, PostgreSQL files, backups, or personal data. Before changing the app's origin later, export JSON; browser storage is origin-bound and will not automatically follow.
-
-The app bundle and exercise catalog use MIT/Unlicense text data as documented in `THIRD_PARTY_NOTICES.md`. Exercise media images are deliberately excluded pending separate verification of their rights.
+The app bundle and original 3D-style stills use MIT; exercise text also includes the attributed Unlicense band records; selected exercise animations are CC BY-SA 4.0. See `THIRD_PARTY_NOTICES.md` and the bundled license text for details.

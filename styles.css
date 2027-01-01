@@ -441,12 +441,31 @@ p {
   color: var(--muted);
   font-size: 18px;
 }
+.exercise-media-card {
+  margin: 0;
+  padding: 10px;
+}
 .exercise-hero-image {
+  display: block;
   width: 100%;
   max-height: 300px;
-  border-radius: 17px;
+  border-radius: 12px;
   background: var(--surface-2);
   object-fit: contain;
+}
+.exercise-media-card figcaption {
+  margin: 9px 2px 1px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.exercise-media-card figcaption a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.exercise-media-card figcaption a:hover {
+  text-decoration-thickness: 2px;
 }
 .instruction-list {
   display: grid;
